@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSense AI | Smart Agriculture</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2>🌱 AgriSense AI</h2>
+        <p class="team">Team KrishiVerse</p>
+
+<div class="language-switch">
+
+    <label for="languageSelect">🌐 Language</label>
+
+    <select id="languageSelect">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+    </select>
+
+</div>
+
+
+        <nav>
+            <a href="#dashboard">🏠 Dashboard</a>
+            <a href="#irrigation">💧 Smart Irrigation</a>
+            <a href="#disease">🍃 Disease Detection</a>
+            <a href="#weather">🌤 Weather Forecast</a>
+            <a href="#analytics">📊 Water Analytics</a>
+            
+        </nav>
+
+        <p class="footer">NAYASA HackFest 2026</p>
+
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header>
+            <h1>Smart Agriculture Dashboard</h1>
+            <p>Monitor, Protect and Grow Your Farm</p>
+        </header>
+
+        <section class="hero">
+            <h1>Welcome to AgriSense AI</h1>
+            <p>Smarter Farming, Less Water, Better Harvest.</p>
+            <span>Smart Agriculture Prototype</span>
+        </section>
+
+<section class="impact-section">
+
+    <h2>Technology for Sustainable Farming</h2>
+
+    <p>Helping farmers make informed decisions
+       through AI, weather intelligence and
+       smart irrigation.</p>
+
+    <div class="impact-grid">
+
+        <div class="impact-card">
+            <span>💧</span>
+            <h3>35%</h3>
+            <p>Illustrative Water Savings</p>
+        </div>
+
+        <div class="impact-card">
+            <span>🧠</span>
+            <h3>38</h3>
+            <p>Plant Health Categories</p>
+        </div>
+
+        <div class="impact-card">
+            <span>🌐</span>
+            <h3>2</h3>
+            <p>Supported Languages</p>
+        </div>
+
+        <div class="impact-card">
+            <span>🌤️</span>
+            <h3>Live</h3>
+            <p>Weather Integration</p>
+        </div>
+
+    </div>
+
+    <small>
+        AI-powered | Farmer-focused | Sustainable
+    </small>
+
+</section>
+
+        <h2>Farm Conditions</h2>
+        <p class="note">Simulated sensor data</p>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="icon">💧</div>
+                <h3>Soil Moisture</h3>
+                <h1>32%</h1>
+                <p>Monitor soil conditions</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌡️</div>
+                <h3>Temperature</h3>
+                <h1>28°C</h1>
+                <p>Sample temperature</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">☁️</div>
+                <h3>Humidity</h3>
+                <h1>65%</h1>
+                <p>Atmospheric humidity</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧪</div>
+                <h3>Soil pH</h3>
+                <h1>6.5</h1>
+                <p>Soil health indicator</p>
+            </div>
+
+        </section>
+
+        <h2>Smart Farming Tools</h2>
+
+        <section class="features">
+
+    <div class="feature" id="irrigation">
+
+    <div class="icon">💧</div>
+    <h2>Smart Irrigation</h2>
+    <p>Analyze soil conditions and get watering recommendations.</p>
+
+    <form id="irrigationForm">
+
+        <label for="crop">Select Crop</label>
+        <select id="crop" required>
+            <option value="Tomato">Tomato</option>
+            <option value="Maize">Maize</option>
+            <option value="Rice">Rice</option>
+            <option value="Millet">Millet</option>
+        </select>
+
+        <label for="moisture">Soil Moisture (%)</label>
+        <input type="number" id="moisture"
+               min="0" max="100" value="25" required>
+
+        <label for="rain">Rain Probability (%)</label>
+        <input type="number" id="rain"
+               min="0" max="100" value="10" required>
+
+        <button type="submit">Analyze Farm Conditions</button>
+
+    </form>
+
+    <div id="irrigationResult" class="result" aria-live="polite"></div>
+
+    <small>Prototype using illustrative moisture thresholds.</small>
+
+</div>
+
+
+            
+<div class="feature" id="disease">
+
+    <div class="icon">🍃</div>
+
+    <h2>AI Crop Disease Detection</h2>
+
+    <p>Upload a crop leaf image to identify
+       potential diseases using AI.</p>
+
+    <form id="diseaseForm">
+
+        <label for="leafImage">
+            Upload Leaf Image
+        </label>
+
+        <input type="file"
+               id="leafImage"
+               accept="image/jpeg,image/png"
+               required>
+
+        <img id="imagePreview"
+             alt="Uploaded leaf preview"
+             style="display:none;
+                    width:100%;
+                    max-height:250px;
+                    object-fit:contain;
+                    border-radius:12px;
+                    margin:15px 0;">
+
+        <button type="submit">
+            Analyze Leaf Image
+        </button>
+
+    </form>
+
+    <div id="diseaseResult"
+         class="result"
+         aria-live="polite"></div>
+
+    <small>
+        Powered by MobileNetV2 and PlantVillage.
+        AI predictions are advisory only.
+    </small>
+
+</div>
+
+
+            
+<div class="feature" id="weather">
+
+    <div class="icon">🌤️</div>
+
+    <h2>Live Weather Forecast</h2>
+
+    <p>Get location-based weather information for your farm.</p>
+
+    <form id="weatherForm">
+
+        <label for="city">Enter City or Village</label>
+
+        <input type="text" id="city"
+               placeholder="Example: Mysuru"
+               value="Mysuru" required>
+
+        <button type="submit">Get Live Weather</button>
+
+    </form>
+
+    <div id="weatherResult" class="result"
+         aria-live="polite"></div>
+
+    <small>Weather data powered by Open-Meteo.</small>
+
+</div>
+
+
+            
+<div class="feature" id="analytics">
+
+    <div class="icon">📊</div>
+
+    <h2>Water-Saving Analytics</h2>
+
+    <p>Calculate estimated water and cost savings
+       using smart irrigation.</p>
+
+    <form id="waterForm">
+
+        <label>Traditional Irrigation (Litres/day)</label>
+
+        <input type="number"
+               id="traditionalWater"
+               value="1000"
+               min="1"
+               required>
+
+        <label>Smart Irrigation (Litres/day)</label>
+
+        <input type="number"
+               id="smartWater"
+               value="650"
+               min="0"
+               required>
+
+        <label>Water Cost (₹ per 1000 litres)</label>
+
+        <input type="number"
+               id="waterCost"
+               value="50"
+               min="0"
+               step="0.01"
+               required>
+
+        <button type="submit">
+            Calculate Water Savings
+        </button>
+
+    </form>
+
+<div id="waterChart" style="display:none;">
+
+    <h3>Daily Water Consumption</h3>
+
+    <div class="water-chart-label">
+        <span>Traditional Irrigation</span>
+        <strong id="traditionalLabel"></strong>
+    </div>
+
+    <div class="water-bar-track">
+        <div id="traditionalBar"
+             class="water-bar traditional-bar">
+        </div>
+    </div>
+
+    <div class="water-chart-label">
+        <span>Smart Irrigation</span>
+        <strong id="smartLabel"></strong>
+    </div>
+
+    <div class="water-bar-track">
+        <div id="smartBar"
+             class="water-bar smart-bar">
+        </div>
+    </div>
+
+    <div id="savingCircle" class="saving-circle">
+
+        <div class="saving-circle-inner">
+            <strong id="savingPercent">0%</strong>
+            <span id="savingCaption">Water Saved</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- KrishiVoice Farming Assistant -->
+
+<div class="feature" id="krishivoice">
+
+    <div class="icon">🎙️</div>
+
+    <h2>KrishiVoice - Smart Farming Assistant</h2>
+
+    <p>Ask farming questions using text or voice.</p>
+
+    <label for="voiceLanguage">
+        Select Language
+    </label>
+
+    <select id="voiceLanguage">
+        <option value="en-IN">English</option>
+        <option value="kn-IN">ಕನ್ನಡ</option>
+    </select>
+
+    <label for="farmerQuestion">
+        Ask Your Question
+    </label>
+
+    <textarea
+        id="farmerQuestion"
+        rows="4"
+        placeholder="Type your farming question here...">
+    </textarea>
+
+    <button type="button" id="startVoice">
+        🎙️ Speak Your Question
+    </button>
+
+    <button type="button" id="askKrishi">
+        🌱 Ask KrishiVoice
+    </button>
+
+    <p id="voiceStatus" aria-live="polite"></p>
+
+    <div id="krishiResponse"
+         class="result"
+         aria-live="polite">
+    </div>
+
+    <button type="button"
+            id="speakResponse"
+            style="display:none;">
+        🔊 Listen to Response
+    </button>
+
+    <small>
+        English and Kannada | Text and Voice
+    </small>
+
+</div>
+
+
+
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
